@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmod Portfolio | Markdown Creator Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- We load the exact same stylesheet so the preview is 100% accurate -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Marked.js for parsing markdown in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- JS-YAML for robust frontmatter parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    
+    <style>
+        body { margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        .creator-nav {
+            background: #111;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            z-index: 3000;
+        }
+
+        .creator-layout {
+            display: flex;
+            flex-grow: 1;
+            height: calc(100vh - 70px);
+        }
+
+        .editor-pane {
+            width: 45%;
+            background: #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+        }
+
+        .editor-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .form-group label {
+            color: var(--cyan);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            padding: 0.8rem;
+            border-radius: 6px;
+            color: #d4d4d4;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+
+        .editor-textarea {
+            font-family: 'Consolas', monospace;
+            resize: vertical;
+            min-height: 250px;
+            line-height: 1.5;
+        }
+
+        .preview-pane {
+            width: 55%;
+            position: relative;
+            /* We simulate the modal being open over the background */
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* Override the modal hidden state so it's always visible in the preview */
+        .preview-pane .modal-backdrop {
+            position: relative;
+            inset: auto;
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            padding: 0;
+            width: 100%;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .editor-title {
+            color: var(--cyan);
+            font-family: 'Poppins';
+            font-weight: 700;
+            margin-bottom: 0px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wrapper" style="z-index: -1;">
+        <div class="bg-image"></div>
+        <div class="bg-gradient-overlay"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-lime"></div>
+    </div>
+
+    <nav class="creator-nav">
+        <h2 class="editor-title"><i class="fas fa-edit"></i> Gmod MD Editor</h2>
+        <div class="action-group">
+            <button class="btn btn-outline btn-sm" id="btn-new"><i class="fas fa-file"></i> New</button>
+            <button class="btn btn-secondary btn-sm" id="btn-load"><i class="fas fa-folder-open"></i> Load .md</button>
+            <input type="file" id="file-input" accept=".md" style="display: none;">
+            
+            <button class="btn btn-secondary btn-sm" style="border-color: var(--purple); color: var(--purple);" id="btn-preview-media"><i class="fas fa-images"></i> Test Local Media</button>
+            <input type="file" id="media-input" accept="image/*,video/*" multiple style="display: none;">
+            
+            <button class="btn btn-primary btn-sm" id="btn-export"><i class="fas fa-save"></i> Export item.md</button>
+        </div>
+    </nav>
+
+    <div class="creator-layout">
+        <div class="editor-pane">
+            <div class="editor-form">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Project Title</label>
+                        <input type="text" id="input-title" class="form-control" placeholder="e.g. Plasma Rifle">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Project ID (Slug)</label>
+                        <input type="text" id="input-id" class="form-control" placeholder="plasma-rifle">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Short Description (Tagline)</label>
+                    <input type="text" id="input-short-desc" class="form-control" placeholder="A brief, punchy overview of the project...">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Folder/Category Name <span id="new-cat-badge" style="display:none; font-size: 0.7rem; background: var(--purple); color: #fff; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 5px;">NEW</span></label>
+                        <input type="text" id="input-category" class="form-control" value="starfall" list="category-list" placeholder="e.g. starfall, ui, weapons">
+                        <datalist id="category-list">
+                            <option value="starfall"></option>
+                            <option value="e2"></option>
+                            <option value="dupes"></option>
+                        </datalist>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Theme Color</label>
+                        <input type="color" id="input-color" class="form-control" value="#00f3ff" style="padding: 2px 5px; height: 42px;">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Version</label>
+                        <input type="text" id="input-version" class="form-control" value="1.0.0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Main Media (YouTube Link - Or leave blank to auto-detect from local /media/ folder!)</label>
+                    <input type="text" id="input-primary-media" class="form-control" placeholder="https://youtube.com/...">
+                </div>
+                
+                <div class="form-group">
+                    <label>Gallery (Additional YouTube Links - Or leave blank for auto-detect!)</label>
+                    <textarea id="input-gallery" class="form-control" rows="3" placeholder="https://youtube.com/...&#10;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Download Links (One per line: Label | URL)</label>
+                    <textarea id="input-links" class="form-control" rows="3" placeholder="Download v1 | https://...&#10;Steam Workshop | https://..."></textarea>
+                </div>
+
+                <div class="form-group" style="flex-grow: 1;">
+                    <label>Description (Markdown)</label>
+                    <textarea id="input-desc-body" class="form-control editor-textarea" spellcheck="false">Write your detailed description here...</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-pane">
+            <!-- This is the exact same HTML structure as our index.html modal -->
+            <div class="modal-backdrop">
+                <div class="modal-content glass-card" style="transform: scale(1);">
+                    <div class="modal-body">
+                        
+                        <!-- NEW GALLERY WRAPPER -->
+                        <div class="modal-gallery-container">
+                            <div class="modal-media" id="preview-media">
+                                <img src="https://via.placeholder.com/600x400" alt="Preview" style="width:100%; height:100%; object-fit: cover;">
+                            </div>
+                            <div class="modal-gallery" id="preview-gallery">
+                                <!-- Thumbnails injected here -->
+                            </div>
+                        </div>
+
+                        <div class="modal-info">
+                            <div class="modal-header">
+                                <span id="preview-badge" class="badge badge-cyan">Starfall</span>
+                                <h2 id="preview-title">My Cool Script</h2>
+                                <div id="preview-tagline" class="modal-tagline">Project Tagline</div>
+                            </div>
+                            
+                            <!-- ACE Style Stats Block -->
+                            <div style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                                <div><small style="color:var(--text-muted)">Project Build Version</small><br><b id="preview-version" style="font-size: 1.1rem; color: #fff;">1.0.0</b></div>
+                            </div>
+
+                            <div class="modal-desc" id="preview-desc">
+                                <!-- Markdown gets injected here -->
+                            </div>
+                            <div class="modal-actions" id="preview-actions">
+                                <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 1rem;"><i class="fas fa-download"></i> Download</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="creator.js"></script>
+</body>
+</html>

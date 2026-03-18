@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garry's Mod Portfolio | Starfall, E2 & Dupes</title>
+    <meta name="description"
+        content="A portfolio showcasing Starfall scripts, E2 chips, and Dupes built for Garry's Mod.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Dynamic Background -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-gradient-overlay"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-lime"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">GM<span>Port</span></a>
+            <ul class="nav-links" id="nav-links">
+                <!-- Links dynamically injected via script.js -->
+            </ul>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button class="mobile-menu-btn icon-btn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Full Bleed Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content-wrapper">
+                <h1 class="hero-title glitch" data-text="Elevate Your Experience">Elevate Your Experience</h1>
+                <p class="hero-subtitle">Useful Starfall, Expression 2, Dupes among other things, engineered for your
+                    enjoyment.</p>
+                <div class="hero-cta-group">
+                    <a href="#portfolio" class="btn btn-hero-primary"><i class="fas fa-rocket"></i> Browse
+                        Collection</a>
+                    <a href="https://discord.gg/Vey7Mve3WH" target="_blank" class="btn btn-hero-secondary"><i
+                            class="fab fa-discord"></i> Join Discord</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Featured Row -->
+        <section id="featured" class="featured-section">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> Featured Releases</h2>
+                <a href="#portfolio" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="featured-grid" id="featured-grid">
+                <!-- script.js will optionally populate the top 2-3 items here -->
+            </div>
+        </section>
+
+        <!-- "Stuff Street" Navigation & Main Catalog -->
+        <section id="portfolio" class="portfolio-section">
+
+            <!-- Sticky Category Nav (Replaces old padded search box) -->
+            <div class="category-nav glass-panel">
+                <div class="filter-scroll-wrapper" id="filter-container">
+                    <button class="filter-btn active" data-filter="all">Everything</button>
+                    <!-- Buttons are dynamically injected here via script.js -->
+                </div>
+
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search portfolio...">
+                </div>
+            </div>
+
+            <!-- The Masonry/Structured Grid -->
+            <div class="grid-container" id="portfolio-grid">
+                <!-- Items are dynamically injected here via script.js -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="glass-card about-card">
+                <h2>About the Creator</h2>
+                <div class="about-content">
+                    <p>Welcome to my Garry's Mod portfolio! I made this as a hub for my creations.
+                        <strong>Starfall</strong> scripts, intricate <strong>Expression 2</strong> chips, and complex
+                        <strong>Dupes</strong> that push the limits of Sandbox building servers.
+                    </p>
+                    <p>Whether you're looking for some specific tools or just browsing, I hope you find something you
+                        like. Keep in mind this site is always changing and updating!</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="https://steamcommunity.com/id/nokillnando/" target="_blank" class="btn btn-primary"><i
+                                class="fab fa-steam"></i> Steam Profile</a>
+                        <a href="https://github.com/nokillnando" target="_blank" class="btn btn-outline"><i
+                                class="fab fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-socials">
+                <a href="https://github.com/nokillnando" target="_blank" class="social-icon" title="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://steamcommunity.com/id/nokillnando/" target="_blank" class="social-icon"
+                    title="Steam Workshop"><i class="fab fa-steam"></i></a>
+                <a href="https://discord.gg/Vey7Mve3WH" target="_blank" class="social-icon" title="Discord"><i
+                        class="fab fa-discord"></i></a>
+            </div>
+            <p>&copy; 2026 Nokillnando / [C17] Red Fox. Built for the Gmod Sandbox Community.</p>
+        </div>
+    </footer>
+
+    <!-- Expanded Info Modal -->
+    <div id="item-modal" class="modal-backdrop hidden">
+        <div class="modal-content glass-card">
+            <button class="close-modal icon-btn" id="close-modal-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+
+                <!-- NEW GALLERY WRAPPER -->
+                <div class="modal-gallery-container">
+                    <div class="modal-media" id="modal-media-container">
+                        <!-- Video or Image injected here -->
+                    </div>
+                    <div class="modal-gallery" id="modal-gallery">
+                        <!-- Thumbnails injected here -->
+                    </div>
+                </div>
+
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <span id="modal-badge" class="badge"></span>
+                        <h2 id="modal-title">Item Title</h2>
+                        <div id="modal-tagline" class="modal-tagline">Short Description Tagline</div>
+                    </div>
+
+                    <!-- ACE Style Stats Block -->
+                    <div
+                        style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                        <div><small style="color:var(--text-muted)">Project Build Version</small><br><b
+                                id="modal-version" style="font-size: 1.1rem; color: #fff;">1.0.0</b></div>
+                    </div>
+
+                    <div class="modal-desc" id="modal-desc">
+                        <!-- Long description injected here -->
+                    </div>
+                    <div class="modal-actions" id="modal-actions">
+                        <!-- Action buttons injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
